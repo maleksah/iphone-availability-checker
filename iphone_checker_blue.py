@@ -18,7 +18,7 @@ CHECK_INTERVAL = 300  # 5 minutes
 ALERT_BEEPS = 200
 
 # Paris postal codes
-PARIS_CODES = ["75001", "75008", "75015", "92130", "92200", "94300"]
+PARIS_CODES = ["92200"]
 
 def log(message):
     timestamp = datetime.now().strftime("%H:%M:%S")
