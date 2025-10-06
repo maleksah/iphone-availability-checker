@@ -91,7 +91,7 @@ def check_availability():
     return available_stores
 
 def main():
-    log("🚀 iPhone 17 Pro 1TB Blue Checker - Paris Area")
+    log("🚀 iPhone 17 Pro 256Go Argent Checker - Paris Area")
     log(f"📱 Part: {PART_NUMBER}")
 
     while True:

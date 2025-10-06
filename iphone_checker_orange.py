@@ -14,7 +14,7 @@ from datetime import datetime
 
 # Configuration
 PART_NUMBER = "MG8H4F/A"  # iPhone 17 Pro 256 GB Orange
-CHECK_INTERVAL = 300  # 5 minutes
+CHECK_INTERVAL = 120  # 2 minutes
 ALERT_BEEPS = 200
 
 # Paris postal codes
@@ -91,7 +91,7 @@ def check_availability():
     return available_stores
 
 def main():
-    log("🚀 iPhone 17 Pro 1TB Blue Checker - Paris Area")
+    log("🚀 iPhone 17 Pro 256GB Orange Checker - Paris Area")
     log(f"📱 Part: {PART_NUMBER}")
 
     while True:
