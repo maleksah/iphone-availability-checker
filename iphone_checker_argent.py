@@ -21,6 +21,12 @@ ALERT_BEEPS = 200
 # PARIS_CODES = ["75001", "75008", "75015", "92130", "92200", "94300"]
 PARIS_CODES = ["92200"]
 
+# Stores to ignore (case-insensitive partial match)
+IGNORED_STORES = [
+    # "Apple Opéra",
+    # "Apple Carrousel du Louvre",
+]
+
 def log(message):
     timestamp = datetime.now().strftime("%H:%M:%S")
     print(f"[{timestamp}] {message}")
@@ -55,6 +61,11 @@ def check_availability():
                     store_name = store.get("storeName", "Unknown")
                     city = store.get("city", "")
                     phone = store.get("phoneNumber", "")
+
+                    # Skip ignored stores
+                    if any(ignored.lower() in store_name.lower() for ignored in IGNORED_STORES):
+                        log(f"  ⏭️  {store_name} ({city}): Ignored")
+                        continue
 
                     part_info = store.get("partsAvailability", {}).get(PART_NUMBER, {})
 
